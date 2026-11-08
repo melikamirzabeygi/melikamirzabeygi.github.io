@@ -17,7 +17,9 @@
   var catName = function (id) { var c = S.categories.filter(function (k) { return k.id === id; })[0]; return c ? c[lang] : ""; };
 
   var SECTIONS = ["services", "work", "learn", "impact", "research", "about", "process", "order", "faq"];
-  var POSTS = [], learnCat = "all";
+  var POSTS = [], learnCat = "all", TITLE0 = "";
+  /* pages with full details for each service (services/<slug>/) */
+  var SVC_PAGES = { stats: "statistical-analysis", paper: "manuscript-writing", prop: "proposal-writing", review: "systematic-review", dash: "management-dashboard", eval: "accreditation-evaluation", trans: "scientific-translation" };
 
   /* ---------- header, nav ---------- */
   var TOPNAV = ["hero", "services", "work", "learn", "about", "order"];      // links shown in the desktop bar
@@ -26,7 +28,8 @@
     var x = X(), u = U();
     document.documentElement.lang = lang;
     document.documentElement.dir = fa() ? "rtl" : "ltr";
-    document.title = fa() ? "ملیکا میرزابیکی — پژوهش، داده و داشبورد" : "Melika Mirzabeygi — Research, data & dashboards";
+    if (!TITLE0) TITLE0 = document.title;
+    document.title = fa() ? TITLE0 : "Melika Mirzabeygi — Statistical analysis, scientific writing & management dashboards";
     $("brandName").textContent = u.name;
     $("langBtn").textContent = fa() ? "EN" : "فا";
     $("langBtn").setAttribute("aria-label", u.lang);
@@ -65,7 +68,8 @@
     var x = X();
     $("svc").innerHTML = S.services.map(function (s, i) {
       return '<div class="svc-row"><span class="n">' + pad(i + 1) + '</span><div><b>' + esc(s.t[lang]) + "</b><p>" + esc(s.d[lang]) + '</p>' +
-        '<button class="arrow" type="button" data-order-service="' + i + '">' + esc(x.orderThis) + (fa() ? " ←" : " →") + "</button></div></div>";
+        '<button class="arrow" type="button" data-order-service="' + i + '">' + esc(x.orderThis) + (fa() ? " ←" : " →") + "</button>" +
+        (SVC_PAGES[s.i] ? ' <a class="arrow svc-more" href="services/' + SVC_PAGES[s.i] + '/">' + (fa() ? "جزئیات این خدمت" : "Details (Persian)") + "</a>" : "") + "</div></div>";
     }).join("");
   }
   function work() {
@@ -121,6 +125,14 @@
     if (!keepHash && /^#learn\//.test(location.hash)) history.replaceState(null, "", "#learn");
   }
   function route() {
+    var o = /^#order\/(\w+)$/.exec(location.hash);
+    if (o) {
+      var idx = S.services.map(function (s) { return s.i; }).indexOf(o[1]);
+      setTab("order", false);
+      if (idx > -1 && $("f-service")) $("f-service").selectedIndex = idx + 1;
+      setTimeout(function () { $("order").scrollIntoView(); }, 50);
+      return;
+    }
     var m = /^#learn\/(.+)$/.exec(location.hash);
     if (m) { if (!openPost(decodeURIComponent(m[1]))) closePost(true); }
     else closePost(true);

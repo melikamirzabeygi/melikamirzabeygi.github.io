@@ -905,6 +905,18 @@ main { position: relative; overflow-x: clip; }
   .sec::before { width: 320px; height: 320px; }
 }
 
+
+/* ===== SERVICE PAGE LINKS (crawlable links to services/ and blog/) ===== */
+.svc-row .svc-more { margin-inline-start: 14px; text-decoration: none; opacity: .85; }
+.svc-row .svc-more:hover { opacity: 1; text-decoration: underline; }
+.svc-all { margin: 22px 0 0; font-weight: 700; }
+.svc-all a { color: var(--brand-2, #2f6f9f); text-decoration: none; }
+.svc-all a:hover { text-decoration: underline; }
+.seo-links { max-width: 1180px; margin: 0 auto; padding: 22px 20px 6px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; border-top: 1px solid var(--line); }
+.seo-links b { color: var(--ink); width: 100%; }
+.seo-links a { color: var(--ink-2); text-decoration: none; }
+.seo-links a:hover { color: var(--brand-2, #2f6f9f); }
+
 /* =====================================================================
    EASY SETTINGS — change only the values below
    ---------------------------------------------------------------------

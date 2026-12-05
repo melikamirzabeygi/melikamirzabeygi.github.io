@@ -77,7 +77,7 @@
     chips($("workChips"), workCat);
     $("workGrid").innerHTML = S.cases.map(function (c, i) {
       if (workCat !== "all" && c.cat !== workCat) return "";
-      return '<button class="wcard" type="button" data-case="' + i + '"><div class="thumb"><img src="' + IMG + c.img[lang] + '" alt="" loading="lazy"></div>' +
+      return '<button class="wcard" type="button" data-case="' + i + '"><div class="thumb"><img src="' + IMG + c.img[lang] + '" alt="' + esc(c.title[lang]) + '" loading="lazy"></div>' +
         '<div class="meta"><span class="m-l">' + esc(c.title[lang]) + '</span><span class="m-r">' + esc(catName(c.cat)) + "</span></div>" +
         "<p>" + esc(c.pso[lang][2]) + "</p>" +
         '<div class="tags">' + c.tags[lang].map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" +

@@ -67,7 +67,7 @@ public class SeoBuilder {
                 ",\"author\":{\"@type\":\"Person\",\"name\":" + js(NAME) + ",\"url\":" + js(BASE + "/") + "}}," +
                 "{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"خانه\",\"item\":" + js(BASE + "/") +
                 "},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"مطالب آموزشی\",\"item\":" + js(BASE + "/blog/") +
-                "},{\"@type\":\"ListItem\",\"position\":3,\"name\":" + js(title) + ",\"item\":" + js(BASE + path) + "}]}]}";
+                "},{\"@type\":\"ListItem\",\"position\":3,\"name\":" + js(title) + ",\"item\":" + js(BASE + path) + "}]}" + faqLd(fa(p, "body")) + "]}";
             String meta = String.join(" · ", Stream.of(cat, date).filter(x -> !x.isEmpty()).collect(Collectors.toList()));
             String body = "<section class=\"hero-band\"><div class=\"in article\">\n" +
                 "<div class=\"crumbs\"><a href=\"/\">خانه</a><span>›</span><a href=\"/blog/\">مطالب آموزشی</a><span>›</span>" + esc(cat.isEmpty() ? "مطلب" : cat) + "</div>\n" +
@@ -80,7 +80,7 @@ public class SeoBuilder {
                 "<section class=\"card\" style=\"margin-top:20px\"><h2>خدمات</h2><ul class=\"links\"><li><a href=\"/services/\">همهٔ خدمات</a></li><li><a href=\"/blog/\">مطالب آموزشی دیگر</a></li></ul></section>\n" +
                 "</main>\n";
             Path f = blog.resolve(slug).resolve("index.html");
-            write(f, page(title + " | " + NAME, desc, path, ld, body));
+            write(f, page((title + " | " + NAME).length() <= 60 ? title + " | " + NAME : title, desc, path, ld, body));
             urls.add(new String[]{path, lastmod(f), "0.7"});
             cards.append("<a href=\"").append(path).append("\"><b>").append(esc(title)).append("</b><span>").append(esc(desc))
                  .append("</span><i>").append(esc(meta.isEmpty() ? "خواندن" : meta)).append(" ← خواندن</i></a>");
@@ -92,7 +92,7 @@ public class SeoBuilder {
             "<main class=\"pg\">" + (posts.isEmpty() ? "<p class=\"card\">هنوز مطلبی منتشر نشده است.</p>" : "<div class=\"svc-list\">" + cards + "</div>") + "</main>\n";
         Path bi = blog.resolve("index.html");
         write(bi, page("مطالب آموزشی تحلیل آماری و مقاله‌نویسی | " + NAME,
-            "مطالب آموزشی ملیکا میرزابیکی دربارهٔ آماده‌سازی داده، تحلیل آماری SPSS، نگارش مقاله علمی و پروپوزال.", "/blog/", ldIndex, index));
+            "مطالب آموزشی ملیکا میرزابیکی: انتخاب آزمون آماری، آماده‌سازی داده، تحلیل آماری با SPSS، نگارش مقاله علمی و پروپوزال پایان‌نامه، با مثال و چک‌لیست.", "/blog/", ldIndex, index));
         urls.add(new String[]{"/blog/", lastmod(bi), "0.8"});
 
         StringBuilder sm = new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
@@ -100,6 +100,30 @@ public class SeoBuilder {
         sm.append("</urlset>\n");
         write(root.resolve("sitemap.xml"), sm.toString());
         System.out.println("  Articles: " + posts.size() + "   Pages in sitemap: " + urls.size());
+    }
+
+
+    /** FAQPage schema from a "## پرسش‌های رایج" section whose questions are "### ..." headings */
+    static String faqLd(String md) {
+        String[] lines = md.replace("\r\n", "\n").split("\n");
+        boolean in = false; String q = null; StringBuilder a = new StringBuilder(); List<String> items = new ArrayList<>();
+        for (String l : lines) {
+            if (l.startsWith("## ")) {
+                if (in && q != null && a.length() > 0) items.add(faqItem(q, a.toString()));
+                q = null; a.setLength(0);
+                in = l.contains("پرسش") && (l.contains("رایج") || l.contains("متداول"));
+                continue;
+            }
+            if (!in) continue;
+            if (l.startsWith("### ")) { if (q != null && a.length() > 0) items.add(faqItem(q, a.toString())); q = l.substring(4).trim(); a.setLength(0); }
+            else if (q != null && !l.trim().isEmpty()) { if (a.length() > 0) a.append(' '); a.append(l.trim()); }
+        }
+        if (in && q != null && a.length() > 0) items.add(faqItem(q, a.toString()));
+        return items.isEmpty() ? "" : ",{\"@type\":\"FAQPage\",\"mainEntity\":[" + String.join(",", items) + "]}";
+    }
+    static String faqItem(String q, String a) {
+        String t = a.replaceAll("\\[([^\\]]+)\\]\\([^)]+\\)", "$1").replaceAll("[*`]", "").trim();
+        return "{\"@type\":\"Question\",\"name\":" + js(q) + ",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":" + js(t) + "}}";
     }
 
     static String page(String title, String desc, String path, String ld, String body) {

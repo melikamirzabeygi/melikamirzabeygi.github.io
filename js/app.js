@@ -29,8 +29,10 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = fa() ? "rtl" : "ltr";
     if (!TITLE0) TITLE0 = document.title;
-    document.title = fa() ? TITLE0 : "Melika Mirzabeygi — Statistical analysis, scientific writing & management dashboards";
-    $("brandName").textContent = u.name;
+    document.title = fa() ? TITLE0 : "BeyondP Research Studio — statistical analysis, scientific writing & management dashboards";
+    var mark = '<span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V5h7.2a3.6 3.6 0 0 1 0 7.2H5m7.2 0h1.1a3.4 3.4 0 0 1 0 6.8H5" fill="none" stroke="#f3c48f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    $("brandName").innerHTML = mark + '<span class="bn"><b dir="ltr">' + esc(u.org || "BeyondP") + "</b><small>" + esc(u.orgSub || "") + "</small></span>";
+    $("brandName").setAttribute("aria-label", (u.org || "BeyondP") + " " + (u.orgSub || ""));
     $("langBtn").textContent = fa() ? "EN" : "فا";
     $("langBtn").setAttribute("aria-label", u.lang);
     $("orderTop").textContent = x.orderCta;
@@ -47,7 +49,13 @@
     $("heroTitle").classList.toggle("long", t.length > 70);
     $("heroText").textContent = h.text || "";
     $("heroCta").textContent = X().orderCta;
+    if ($("heroKicker")) $("heroKicker").textContent = h.kicker || "";
+    if ($("heroConsult")) $("heroConsult").textContent = h.consult || "";
+    if ($("heroTg")) { $("heroTg").lastChild.textContent = " " + (h.tg || "Telegram"); $("heroTg").href = TG(); }
+    if ($("hmAreas")) { $("hmLabel").textContent = h.areasLabel || ""; $("hmAreas").innerHTML = (h.areas || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join(""); }
+    if ($("trust")) $("trust").innerHTML = (h.trust || []).map(function (t) { return "<div><b>" + esc(t.v) + "</b><span>" + esc(t.l) + "</span></div>"; }).join("");
   }
+  function TG() { return "https://t.me/" + (S.telegram || "melika_research_bot"); }
 
   /* ---------- hero: chips, case cards, info column ---------- */
   function chips(el, current) {
@@ -182,7 +190,7 @@
     var x = X();
     $("lExp").textContent = x.exp; $("lEdu").textContent = x.edu; $("lRec").textContent = x.rec; $("lTools").textContent = x.tools;
     $("photo").alt = U().name;
-    $("aboutIntro").textContent = U().role + " · " + U().badgeLine;
+    $("aboutIntro").textContent = U().name + " · " + (U().director || "") + " · " + U().role + " · " + U().badgeLine;
     $("exp").innerHTML = S.experience.map(function (e) {
       return '<li><span class="d' + (e.now ? " now" : "") + '">' + esc(e.d[lang]) + "</span><div><b>" + esc(e.t[lang]) + '</b><span class="o">' + esc(e.o[lang]) + "</span><ul>" +
         e.b[lang].map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul></div></li>";
@@ -199,7 +207,8 @@
   }
   function foot() {
     var u = U(), x = X();
-    $("footName").textContent = "© " + dg(new Date().getFullYear()) + " " + u.name;
+    $("footName").textContent = "© " + dg(new Date().getFullYear()) + " " + (u.org || "BeyondP") + " · " + (u.orgSub || "") + " · " + u.name;
+    if ($("footTg")) { $("footTg").href = TG(); $("footTg").textContent = "@" + (S.telegram || "melika_research_bot"); }
     $("footMail").textContent = S.email; $("footMail").href = "mailto:" + S.email; $("footMail").dir = "ltr";
     $("footNote").textContent = u.footer;
     $("footTop").textContent = x.top;
@@ -214,6 +223,7 @@
     var x = X(), f = x.f;
     $("tabOrder").textContent = x.tabs.order; $("tabConsult").textContent = x.tabs.consult;
     $("orderLead").textContent = U().contactText;
+    if ($("tgCard")) { $("tgCard").href = TG(); $("tgTitle").textContent = x.tgTitle || "Telegram"; $("tgText").textContent = x.tgText || ""; $("tgHandle").textContent = "@" + (S.telegram || "melika_research_bot"); }
     $("consultList").innerHTML = S.consult.map(function (c) { return "<li>" + esc(c[lang]) + "</li>"; }).join("");
     $("mailLbl").textContent = x.mailLabel; $("mailLink").textContent = S.email; $("mailLink").href = "mailto:" + S.email; $("mailLink").dir = "ltr";
     var svc = S.services.map(function (s) { return s.t[lang]; }).concat([f.other]);

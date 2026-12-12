@@ -918,6 +918,119 @@ main { position: relative; overflow-x: clip; }
 .seo-links a:hover { color: var(--brand-2, #2f6f9f); }
 
 /* =====================================================================
+   INSTITUTE THEME — BeyondP research collective (Dec 2026)
+   Light, calm, institutional: deep green + warm gold on cream paper.
+   ===================================================================== */
+@font-face { font-family: "Vazirmatn"; font-weight: 800; font-display: swap; src: url(../assets/fonts/Vazirmatn-ExtraBold.woff2) format("woff2"); }
+:root {
+  --paper: #f6f5f0; --surface: #ffffff; --ink: #14231f; --ink-2: #55625d; --line: #e3e0d6;
+  --brand-1: #0f3d34; --brand-2: #17695a; --brand-3: #6fae9c; --gold: #a8722f; --gold-soft: #f3c48f;
+  --grad: linear-gradient(120deg, #0f3d34, #17695a); --grad-dark: linear-gradient(120deg, #0f3d34, #17695a);
+  --card-shadow: 0 1px 2px rgba(15, 61, 52, .05), 0 10px 26px -16px rgba(15, 61, 52, .25);
+  --card-shadow-hover: 0 2px 4px rgba(15, 61, 52, .06), 0 22px 44px -20px rgba(15, 61, 52, .32);
+  --radius: 14px;
+}
+html, body { background: var(--paper); }
+:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
+
+/* header: always light, institutional */
+.top { position: fixed; }
+.top::before, .top.on-light::before { opacity: 1 !important; background: rgba(255, 255, 255, .95); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top .nav-in, .top.scrolled .nav-in { padding-block: 12px; }
+.top :is(.logo, .lang, .menu) { color: var(--ink) !important; }
+.top .index a { color: var(--ink-2) !important; font-weight: 500; }
+.top .index a:hover, .top .index a.on { color: var(--brand-1) !important; }
+.top .cta-sm { background: var(--brand-1) !important; color: #fff !important; box-shadow: none !important; border-radius: 10px; min-height: 44px; display: inline-flex; align-items: center; }
+.top .cta-sm::before { display: none !important; }
+.logo { display: inline-flex !important; align-items: center; gap: 11px; text-decoration: none; }
+.logo .mark { width: 40px; height: 40px; border-radius: 10px; background: var(--brand-1); display: grid; place-items: center; flex: none; box-shadow: inset 0 0 0 2px rgba(243, 196, 143, .35); }
+.logo .mark svg { width: 24px; height: 24px; }
+.logo .bn { display: flex; flex-direction: column; line-height: 1.2; }
+.logo .bn b { font-family: "Inter", sans-serif !important; font-weight: 500; font-size: 20px; letter-spacing: .01em; color: var(--brand-1); }
+.logo .bn small { font-family: "Vazirmatn", Tahoma, sans-serif !important; font-size: 12px; font-weight: 500; color: var(--gold); }
+
+/* hero: text + framed video, then a factual trust strip */
+.hero { background: var(--paper) !important; min-height: 0 !important; height: auto !important; display: block !important; padding: 128px 24px 64px !important; text-align: start !important; overflow: visible !important;
+  background-image: linear-gradient(rgba(15, 61, 52, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 61, 52, .045) 1px, transparent 1px) !important;
+  background-size: 44px 44px !important; border-bottom: 1px solid var(--line); }
+.hero::after { display: none !important; }
+.hero-wrap { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+.hero .hero-in { display: block; padding: 0; max-width: none; text-align: start; }
+.hero-kicker { display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px; border-radius: 999px; background: rgba(23, 105, 90, .09); color: var(--brand-1); font-size: 13.5px; font-weight: 700; margin-bottom: 22px; }
+.hero-kicker::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.hero .hero-h { color: var(--ink) !important; text-align: start; max-width: 34ch; margin: 0; letter-spacing: 0; }
+[dir="rtl"] .hero .hero-h { font-size: clamp(1.85rem, 3.4vw, 2.9rem) !important; line-height: 1.5 !important; font-weight: 800; }
+[dir="ltr"] .hero .hero-h { font-size: clamp(2.2rem, 4.2vw, 3.6rem) !important; line-height: 1.1; }
+.hero .hero-h em.soft { color: var(--brand-2) !important; font-style: normal; }
+.hero .hero-p { color: var(--ink-2) !important; margin: 20px 0 0; max-width: 40rem; font-size: 1.05rem !important; line-height: 2.05; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 24px; border-radius: 10px; font-weight: 700; font-size: 15.5px; text-decoration: none; transition: background .2s, color .2s, transform .2s; }
+.hbtn:hover { transform: translateY(-1px); }
+.hbtn.p { background: var(--brand-1); color: #fff; }
+.hbtn.p:hover { background: var(--brand-2); }
+.hbtn.s { background: #fff; color: var(--brand-1); box-shadow: inset 0 0 0 1.5px var(--brand-1); }
+.hbtn.tg { background: #fff; color: #1d8ec9; box-shadow: inset 0 0 0 1.5px #b9dcef; }
+.hbtn.tg:hover { background: #eef7fc; }
+.tgi { width: 20px; height: 20px; flex: none; }
+.hero-media { position: relative; aspect-ratio: 4 / 3.3; border-radius: 18px; overflow: hidden; background: linear-gradient(140deg, #0f3d34, #17695a 60%, #2c8574); box-shadow: 0 30px 60px -30px rgba(15, 61, 52, .55); }
+.hero-media::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(243, 196, 143, .55); border-radius: 12px; z-index: 2; pointer-events: none; }
+.hero .hero-video { position: absolute !important; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.trust { max-width: 1240px; margin: 52px auto 0; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--card-shadow); }
+.trust > div { padding: 20px 22px; border-inline-start: 1px solid var(--line); }
+.trust > div:first-child { border-inline-start: 0; }
+.trust b { display: block; font-size: 25px; font-weight: 800; color: var(--brand-1); line-height: 1.3; }
+.trust span { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.75; color: var(--ink-2); }
+
+/* sections: calm headings, gold rule, white cards */
+.sec::before { display: none !important; }
+.sec { padding-top: 96px; }
+.sec .sec-t { background: none !important; color: var(--ink) !important; -webkit-text-fill-color: var(--ink) !important; font-weight: 800 !important; }
+[dir="rtl"] .sec .sec-t { font-size: clamp(1.7rem, 3vw, 2.4rem) !important; line-height: 1.5; }
+.sec-h::after { background: var(--gold) !important; width: 56px; }
+.sec .sec-tag { background: rgba(23, 105, 90, .08) !important; color: var(--brand-2) !important; }
+.sec .sec-i { color: var(--gold) !important; }
+.sec :is(.svc-row, .wcard, .post, .kpi, .tbl-wrap, .cols2 > div) { border-radius: var(--radius) !important; border: 1px solid var(--line) !important; box-shadow: var(--card-shadow) !important; }
+.sec .svc-row .n { background: var(--brand-1) !important; color: #fff !important; }
+.sec .chip[aria-pressed="true"], .sec .tabs button[aria-selected="true"] { background: var(--brand-1) !important; color: #fff !important; }
+.sec .chip, .sec .tabs button, .pill { background: #ecebe4; }
+.bar .fill { background: var(--brand-2) !important; }
+.btn { background: var(--brand-1) !important; box-shadow: none !important; border-radius: 10px !important; }
+.sec .tl .d { color: var(--brand-2) !important; }
+.steps .n { background: var(--brand-1) !important; color: #fff !important; }
+.photo { background: linear-gradient(140deg, #0f3d34, #a8722f) !important; }
+
+/* telegram card in the order section */
+.tg-card { display: flex; align-items: center; gap: 14px; margin: 22px 0 14px; padding: 16px 18px; border-radius: 14px; background: #fff; border: 1px solid #cfe6f3; color: var(--ink); text-decoration: none; box-shadow: var(--card-shadow); transition: box-shadow .2s, transform .2s; }
+.tg-card:hover { box-shadow: var(--card-shadow-hover); transform: translateY(-1px); }
+.tg-card .tgi { width: 34px; height: 34px; padding: 7px; border-radius: 50%; background: #229ed9; color: #fff; }
+.tg-card span { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.sec .tg-card b { color: var(--ink) !important; font-size: 15.5px; }
+.sec .tg-card small { color: var(--ink-2) !important; font-size: 13.5px; line-height: 1.8; }
+.sec .tg-card em { font-style: normal; color: #1d8ec9 !important; font-family: "Inter", sans-serif !important; font-size: 13.5px; }
+.foot { color: var(--ink-2); }
+.foot #footTg { font-family: "Inter", sans-serif !important; }
+
+@media (max-width: 900px) {
+  .hero { padding: 104px 18px 44px !important; }
+  .hero-wrap { grid-template-columns: 1fr; gap: 30px; }
+  .hero-media { aspect-ratio: 16 / 10; }
+  .trust { grid-template-columns: 1fr 1fr; margin-top: 32px; }
+  .trust > div:nth-child(3) { border-inline-start: 0; }
+  .trust > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .hbtn { flex: 1 1 auto; justify-content: center; }
+  .logo .bn b { font-size: 18px; }
+  .tg-card em { display: none; }
+}
+
+.hm-card { position: absolute; z-index: 3; inset-inline-start: 30px; inset-block-end: 30px; max-width: 78%; padding: 18px 20px; border-radius: 12px; background: rgba(255, 255, 255, .93); box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .45); }
+.hm-l { display: block; font-size: 12.5px; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+.hm-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.hm-card li { position: relative; padding-inline-start: 16px; font-size: 14.5px; font-weight: 600; color: var(--brand-1); line-height: 1.6; }
+.hm-card li::before { content: ""; position: absolute; inset-inline-start: 0; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--brand-2); }
+.top::after { display: none; }
+@media (max-width: 900px) { .hm-card { max-width: calc(100% - 32px); inset-inline-start: 16px; inset-block-end: 16px; padding: 12px 14px; } .hm-card li { font-size: 13px; } .hero-media { aspect-ratio: 4 / 3; } }
+
+/* =====================================================================
    EASY SETTINGS — change only the values below
    ---------------------------------------------------------------------
    Fonts available without extra files:

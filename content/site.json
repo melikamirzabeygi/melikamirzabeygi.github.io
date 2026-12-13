@@ -6,7 +6,7 @@
     "fa": {
       "dir": "rtl",
       "name": "ملیکا میرزابیکی",
-      "role": "پژوهشگر سلامت روان و تحلیلگر داده",
+      "role": "پژوهشگر و تحلیلگر داده",
       "nav": {
         "overview": "نمای کلی",
         "dashboard": "داشبورد",
@@ -80,7 +80,7 @@
     "en": {
       "dir": "ltr",
       "name": "Melika Mirzabeygi",
-      "role": "Mental Health Researcher & Data Analyst",
+      "role": "Researcher & Data Analyst",
       "nav": {
         "overview": "Overview",
         "dashboard": "Dashboard",
@@ -154,19 +154,19 @@
   },
   "hero": {
     "fa": {
-      "kicker": "استودیو پژوهشی BeyondP · پژوهش‌های سلامت، روان و توانبخشی",
-      "title": "از طراحی مطالعه تا انتشار مقاله، پشتیبانی تخصصی پژوهش‌های سلامت",
-      "text": "BeyondP مجموعه‌ای پژوهشی است که در طراحی مطالعه، تحلیل آماری، نگارش مقاله و پروپوزال و طراحی شاخص‌های مدیریتی کنار پژوهشگران، دانشجویان تحصیلات تکمیلی و مراکز درمانی است. پشتوانهٔ کار ما بیش از یازده سال تجربه در دانشگاه علوم توانبخشی و سلامت اجتماعی و مرکز تحقیقات سایکوز است.",
+      "kicker": "استودیو پژوهشی BeyondP · تیم پژوهشی چندرشته‌ای",
+      "title": "از طراحی مطالعه تا انتشار مقاله، همراه پژوهش شما در هر رشته",
+      "text": "BeyondP یک تیم پژوهشی چندرشته‌ای است. در طراحی مطالعه، تحلیل آماری و مدل‌سازی، نگارش مقاله، پایان‌نامه و پروپوزال کنار پژوهشگران، دانشجویان تحصیلات تکمیلی و سازمان‌ها هستیم؛ از علوم پزشکی و انسانی تا مهندسی، مدیریت، حقوق و هنر.",
       "consult": "رزرو مشاوره",
       "tg": "سفارش در تلگرام",
       "trust": [
         {
           "v": "بیش از ۱۱",
-          "l": "سال تجربه در دانشگاه علوم توانبخشی و سلامت اجتماعی"
+          "l": "سال تجربهٔ دانشگاهی و پژوهشی"
         },
         {
-          "v": "حدود ۷۰۰",
-          "l": "بیمار در رجیستری چندمرکزی ARAS، پروژهٔ مرجع مجموعه"
+          "v": "چندرشته‌ای",
+          "l": "پروژه در علوم پزشکی، مهندسی، مدیریت، حقوق و هنر"
         },
         {
           "v": "۴۸ ← ۱۶",
@@ -179,26 +179,28 @@
       ],
       "areasLabel": "حوزه‌های تخصصی",
       "areas": [
-        "روانپزشکی و سلامت روان",
-        "روانشناسی و علوم شناختی",
-        "علوم توانبخشی",
-        "مدیریت و کیفیت خدمات سلامت"
+        "علوم پزشکی و سلامت",
+        "روانشناسی و علوم انسانی",
+        "مهندسی و علوم کامپیوتر",
+        "مدیریت و اقتصاد",
+        "حقوق و علوم اجتماعی",
+        "هنر و معماری"
       ]
     },
     "en": {
-      "kicker": "BeyondP Research Studio · health, mental health and rehabilitation research",
-      "title": "From study design to publication, specialist support for health research",
-      "text": "BeyondP is a research studio that supports researchers, graduate students and clinical centres with study design, statistical analysis, manuscript and proposal writing, and management indicators. Our work draws on more than eleven years at the University of Social Welfare and Rehabilitation Sciences and its Psychosis Research Center.",
+      "kicker": "BeyondP Research Studio · multidisciplinary research team",
+      "title": "From study design to publication, research support in every discipline",
+      "text": "BeyondP is a multidisciplinary research team. We support researchers, graduate students and organisations with study design, statistical analysis and modelling, and thesis, proposal and manuscript writing, across medicine, the humanities, engineering, management, law and the arts.",
       "consult": "Book a consultation",
       "tg": "Order on Telegram",
       "trust": [
         {
           "v": "11+",
-          "l": "years at the University of Social Welfare and Rehabilitation Sciences"
+          "l": "years of academic research experience"
         },
         {
-          "v": "~700",
-          "l": "patients in the ARAS multicentre registry, our reference project"
+          "v": "Multidisciplinary",
+          "l": "projects in medicine, engineering, management, law and the arts"
         },
         {
           "v": "48 → 16",
@@ -211,10 +213,12 @@
       ],
       "areasLabel": "Focus areas",
       "areas": [
-        "Psychiatry & mental health",
-        "Psychology & cognitive science",
-        "Rehabilitation sciences",
-        "Health services management & quality"
+        "Medical & health sciences",
+        "Psychology & humanities",
+        "Engineering & computer science",
+        "Management & economics",
+        "Law & social sciences",
+        "Art & architecture"
       ]
     }
   },

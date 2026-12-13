@@ -6,7 +6,7 @@ window.SITE = {
   logo: "assets/img/logo.png",
 
   ui: {
-    fa: { dir: "rtl", name: "ملیکا میرزابیکی", role: "پژوهشگر سلامت روان و تحلیلگر داده",
+    fa: { dir: "rtl", name: "ملیکا میرزابیکی", role: "پژوهشگر و تحلیلگر داده",
       nav: { overview: "نمای کلی", dashboard: "داشبورد", work: "نمونه‌کارها", research: "پژوهش", experience: "سوابق", services: "خدمات", contact: "ارتباط" },
       lang: "English", theme: "تغییر پوسته", copy: "کپی ایمیل", copied: "ایمیل کپی شد", copyFail: "ایمیل را انتخاب و کپی کنید",
       all: "همه", close: "بستن", view: "مشاهدهٔ تصاویر", problem: "مسئله", did: "کاری که کردم", result: "نتیجه",
@@ -15,7 +15,7 @@ window.SITE = {
       chart1: "خروجی‌ها به تفکیک نوع", chart2: "وضعیت دست‌نوشته‌ها", chart3: "حوزه‌های ۲۵ پروژهٔ تحویل‌شده", projects: "پروژه", chart4: "ارتقای رتبهٔ کشوری مرکز تحقیقات", chart5: "مهارت‌ها",
       rankNote: "رتبه (عدد کمتر بهتر است)", props: "پروپوزال‌ها و گزارش‌ها", train: "دوره‌ها", ws: "کارگاه‌هایی که برگزار کردم", edu: "تحصیلات", rec: "تقدیر و مسئولیت‌ها",
       footer: "آخرین به‌روزرسانی: آبان ۱۴۰۵", start: "شروع همکاری", avail: "آمادهٔ همکاری", city: "تهران", menu: "منو", selected: "نمونه‌کارهای منتخب", viewCase: "مشاهدهٔ پرونده", emailMe: "ارسال ایمیل", top: "بازگشت به بالا", about: "درباره من", impact: "عملکرد در عدد", tools: "ابزارها", rights: "تمامی حقوق محفوظ است.", dLead: "خروجی‌ها، وضعیت دست‌نوشته‌ها و مهارت‌ها در یک برگه.", wLead: "هفت پرونده از کارهای واقعی؛ روی تصویر هر پرونده بزنید تا همهٔ تصاویرش را ببینید.", rLead: "دست‌نوشته‌ها با وضعیت فعلی هر کدام.", badgeLine: "تهران، دانشگاه علوم توانبخشی و سلامت اجتماعی", files: "تصویر", open: "باز کردن پرونده", contactText: "پروژه‌تان را بفرستید تا بررسی کنم و بگویم چه کمکی از من برمی‌آید. تحویل دقیق و به‌موقع، به فارسی و انگلیسی." },
-    en: { dir: "ltr", name: "Melika Mirzabeygi", role: "Mental Health Researcher & Data Analyst",
+    en: { dir: "ltr", name: "Melika Mirzabeygi", role: "Researcher & Data Analyst",
       nav: { overview: "Overview", dashboard: "Dashboard", work: "Work samples", research: "Research", experience: "Experience", services: "Services", contact: "Contact" },
       lang: "فارسی", theme: "Toggle theme", copy: "Copy email", copied: "Email copied", copyFail: "Select the address to copy it",
       all: "All", close: "Close", view: "View images", problem: "Problem", did: "What I did", result: "Result",
@@ -27,10 +27,10 @@ window.SITE = {
   },
 
   hero: {
-    fa: { kicker: "پژوهش · داده · مدیریت سلامت", title: "داده و ایدهٔ شما را به مقالهٔ آمادهٔ ارسال، پروپوزال قابل تصویب و داشبورد تصمیم‌ساز تبدیل می‌کنم.",
+    fa: { kicker: "پژوهش · داده · مدیریت", title: "داده و ایدهٔ شما را به مقالهٔ آمادهٔ ارسال، پروپوزال قابل تصویب و داشبورد تصمیم‌ساز تبدیل می‌کنم.",
       text: "پژوهشگر و تحلیلگر داده با بیش از ۱۱ سال سابقه در دانشگاه علوم توانبخشی و سلامت اجتماعی؛ چهار سال هماهنگ‌کنندهٔ امور پژوهشی مرکز تحقیقات سایکوز و اکنون کارشناس مسئول حوزهٔ مدیریت مرکز آموزشی درمانی روانپزشکی رازی." },
-    en: { kicker: "Research · Data · Healthcare management", title: "I turn your data and ideas into submission-ready papers, fundable proposals and decision-ready dashboards.",
-      text: "Researcher and data analyst with 11+ years at the University of Social Welfare and Rehabilitation Sciences: four years coordinating research at the Psychosis Research Center, now Senior Management Officer at Razi Psychiatric Teaching Hospital." }
+    en: { kicker: "Research · Data · Management", title: "I turn your data and ideas into submission-ready papers, fundable proposals and decision-ready dashboards.",
+      text: "Researcher and data analyst with 11+ years of academic research experience: four years coordinating research at the Psychosis Research Center, now Senior Management Officer at Razi Psychiatric Teaching Hospital." }
   },
 
   kpis: [

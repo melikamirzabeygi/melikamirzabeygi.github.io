@@ -156,7 +156,7 @@ window.SITE = {
            en: ["9 manuscripts and 6 proposals", "Advanced statistics: regression, mediation, multiple imputation, machine learning", "Designed the MCIF framework; analysed wearable-sensor data", "Reviewer responses, journal selection and cover letters"] } }
   ],
   education: [
-    { t: { fa: "کارشناسی ارشد علوم شناختی (در حال تحصیل)", en: "M.Sc. Cognitive Science (in progress)" }, o: { fa: "دانشگاه پیام نور، واحد تهران جنوب · ۱۴۰۵", en: "Payame Noor University, Tehran South · 2026" } },
+    { t: { fa: "کارشناسی ارشد روانشناسی شناختی", en: "M.Sc. Cognitive Psychology" }, o: { fa: "", en: "" } },
     { t: { fa: "کارشناسی کاردرمانی", en: "B.Sc. Occupational Therapy" }, o: { fa: "دانشگاه علوم توانبخشی و سلامت اجتماعی · ۱۳۹۰–۱۳۹۴", en: "University of Social Welfare and Rehabilitation Sciences · 2011–2015" } }
   ],
   recognition: {

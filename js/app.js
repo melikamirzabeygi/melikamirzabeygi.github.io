@@ -195,7 +195,7 @@
       return '<li><span class="d' + (e.now ? " now" : "") + '">' + esc(e.d[lang]) + "</span><div><b>" + esc(e.t[lang]) + '</b><span class="o">' + esc(e.o[lang]) + "</span><ul>" +
         e.b[lang].map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul></div></li>";
     }).join("");
-    $("edu").innerHTML = S.education.map(function (e) { return "<li>" + esc(e.t[lang]) + '<br><span style="color:var(--muted)">' + esc(e.o[lang]) + "</span></li>"; }).join("");
+    $("edu").innerHTML = S.education.map(function (e) { return "<li>" + esc(e.t[lang]) + (e.o && e.o[lang] ? '<br><span style="color:var(--muted)">' + esc(e.o[lang]) + "</span>" : "") + "</li>"; }).join("");
     $("rec").innerHTML = S.recognition[lang].map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("");
     $("tools").textContent = S.tools.join(" · ");
   }

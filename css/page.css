@@ -1,3 +1,4 @@
+@font-face { font-family: "Instrument Serif"; font-weight: 400; font-display: swap; src: url(../assets/fonts/InstrumentSerif-Regular.woff2) format("woff2"); }
 /* Style for the service pages (services/...) and article pages (blog/...).
    Same colours and fonts as the main site. To change colours, edit the values in :root. */
 @font-face { font-family: "Vazirmatn"; font-weight: 400; font-display: swap; src: url(../assets/fonts/Vazirmatn-Regular.woff2) format("woff2"); }
@@ -114,3 +115,8 @@ details p { margin: 6px 22px 4px 0; color: var(--ink-2); }
 .pg-top .brand b { font-family: "Inter", Georgia, sans-serif; font-weight: 500; font-size: 1.15em; color: #fff; }
 .pg-top .brand small { color: #f3c48f !important; }
 .pg-top .brand small { font-size: .78em; color: #a8722f; font-weight: 600; }
+/* BeyondP logo in article/service pages */
+.pg-top .brand { align-items: center; gap: 10px; }
+.pg-top .brand .bm { width: 34px; height: 34px; border-radius: 9px; flex: none; display: block; }
+.pg-top .brand b { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 1.45em; }
+.pg-top .brand b i { font-style: normal; color: #f3c48f; }
